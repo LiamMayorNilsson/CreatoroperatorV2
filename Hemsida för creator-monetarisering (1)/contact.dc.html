@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: oklch(0.16 0.005 60); }
+  a { color: oklch(0.78 0.12 75); text-decoration: none; }
+  a:hover { color: oklch(0.86 0.1 75); }
+  .co-input::placeholder { color: oklch(0.5 0.01 90); }
+  .co-input:focus { outline: none; border-color: oklch(0.78 0.12 75); }
+</style>
+</helmet>
+
+<div style="font-family:'Work Sans',sans-serif;background:oklch(0.16 0.005 60);color:oklch(0.95 0.004 90);min-height:100vh">
+
+  <nav style="position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;padding:24px clamp(24px,5vw,80px);background:oklch(0.16 0.005 60 / 0.9);backdrop-filter:blur(10px);border-bottom:1px solid oklch(1 0 0 / 0.08)">
+    <a href="index.dc.html" style="display:flex;align-items:center"><img src="uploads/0392A3BB-F9C3-4219-AAFA-D3665C83838D.png" alt="Creator Operator" style="height:46px;width:auto;object-fit:contain"/></a>
+    <div style="display:flex;align-items:center;gap:clamp(16px,3vw,40px);flex-wrap:wrap">
+      <a href="index.dc.html" style="color:oklch(0.68 0.01 90);font-size:14px;letter-spacing:0.03em">Home</a>
+      <a href="about.dc.html" style="color:oklch(0.68 0.01 90);font-size:14px;letter-spacing:0.03em">About</a>
+      <a href="process.dc.html" style="color:oklch(0.68 0.01 90);font-size:14px;letter-spacing:0.03em">Process</a>
+      <a href="contact.dc.html" style="color:oklch(0.16 0.005 60);background:oklch(0.78 0.12 75);padding:10px 22px;border-radius:2px;font-size:14px;letter-spacing:0.03em">Book a Call</a>
+    </div>
+  </nav>
+
+  <section style="padding:100px clamp(24px,5vw,80px) 120px;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,420px);gap:64px;align-items:start">
+    <div>
+      <div style="text-transform:uppercase;letter-spacing:0.18em;font-size:13px;color:oklch(0.78 0.12 75);margin-bottom:20px">Get Started</div>
+      <h1 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(32px,4.5vw,52px);line-height:1.15;margin:0 0 24px;max-width:16ch">If you've got the audience, let's talk.</h1>
+      <p style="font-size:17px;line-height:1.75;color:oklch(0.72 0.01 90);max-width:52ch;margin:0 0 56px">Tell us a bit about your audience and what you've tried so far. We read every submission personally, and we'll follow up to set up a discovery call.</p>
+
+      <div style="font-size:13px;letter-spacing:0.14em;color:oklch(0.68 0.01 90);margin-bottom:24px">COMMON QUESTIONS</div>
+      <div style="display:flex;flex-direction:column;gap:1px;background:oklch(1 0 0 / 0.08);border:1px solid oklch(1 0 0 / 0.08);border-radius:4px;overflow:hidden">
+        <sc-for list="{{ faqs }}" as="faq" hint-placeholder-count="4">
+          <div style="background:oklch(0.185 0.006 60)">
+            <div onClick="{{ faq.toggle }}" style="padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer">
+              <div style="font-size:16px;font-weight:500">{{ faq.q }}</div>
+              <div style="font-size:20px;color:oklch(0.78 0.12 75);flex-shrink:0">{{ faq.symbol }}</div>
+            </div>
+            <sc-if value="{{ faq.open }}" hint-placeholder-val="{{ false }}">
+              <p style="margin:0;padding:0 24px 22px;font-size:15px;line-height:1.7;color:oklch(0.68 0.01 90)">{{ faq.a }}</p>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="background:oklch(0.185 0.006 60);border:1px solid oklch(1 0 0 / 0.08);border-radius:4px;padding:40px;position:sticky;top:120px">
+      <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+        <div style="text-align:center;padding:40px 0">
+          <div style="font-family:'Instrument Serif',serif;font-size:28px;margin-bottom:16px">Thank you.</div>
+          <p style="font-size:15px;line-height:1.7;color:oklch(0.68 0.01 90);margin:0">Your request is in. We'll be in touch shortly to set up a time.</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
+        <div>
+          <div style="font-family:'Instrument Serif',serif;font-size:24px;margin-bottom:28px">Request a Discovery Call</div>
+          <div style="display:flex;flex-direction:column;gap:20px">
+            <div>
+              <label style="display:block;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:oklch(0.68 0.01 90);margin-bottom:8px">Name</label>
+              <input class="co-input" type="text" placeholder="Your name" value="{{ name }}" onChange="{{ setName }}" style="width:100%;box-sizing:border-box;background:oklch(0.16 0.005 60);border:1px solid oklch(1 0 0 / 0.15);border-radius:2px;padding:14px 16px;color:oklch(0.95 0.004 90);font-family:'Work Sans',sans-serif;font-size:15px"/>
+            </div>
+            <div>
+              <label style="display:block;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:oklch(0.68 0.01 90);margin-bottom:8px">Email</label>
+              <input class="co-input" type="email" placeholder="you@email.com" value="{{ email }}" onChange="{{ setEmail }}" style="width:100%;box-sizing:border-box;background:oklch(0.16 0.005 60);border:1px solid oklch(1 0 0 / 0.15);border-radius:2px;padding:14px 16px;color:oklch(0.95 0.004 90);font-family:'Work Sans',sans-serif;font-size:15px"/>
+            </div>
+            <div>
+              <label style="display:block;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:oklch(0.68 0.01 90);margin-bottom:8px">Tell us about your audience</label>
+              <textarea class="co-input" placeholder="Platform, size, niche, what you've tried..." value="{{ audience }}" onChange="{{ setAudience }}" rows="4" style="width:100%;box-sizing:border-box;background:oklch(0.16 0.005 60);border:1px solid oklch(1 0 0 / 0.15);border-radius:2px;padding:14px 16px;color:oklch(0.95 0.004 90);font-family:'Work Sans',sans-serif;font-size:15px;resize:vertical"></textarea>
+            </div>
+            <button onClick="{{ handleSubmit }}" style="margin-top:8px;background:oklch(0.78 0.12 75);color:oklch(0.16 0.005 60);border:none;padding:16px;border-radius:2px;font-size:15px;font-weight:500;letter-spacing:0.02em;cursor:pointer;font-family:'Work Sans',sans-serif">Request Discovery Call</button>
+            <div style="font-size:12px;color:oklch(0.5 0.01 90);text-align:center">Limited Intake // Selective Partnerships</div>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+
+  <footer style="padding:56px clamp(24px,5vw,80px);border-top:1px solid oklch(1 0 0 / 0.08);display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;max-width:1100px;margin:0 auto">
+    <div style="font-family:'Instrument Serif',serif;font-style:italic;font-size:18px">Creator Operator</div>
+    <div style="display:flex;gap:28px;flex-wrap:wrap">
+      <a href="about.dc.html" style="color:oklch(0.68 0.01 90);font-size:14px">About</a>
+      <a href="process.dc.html" style="color:oklch(0.68 0.01 90);font-size:14px">Process</a>
+      <a href="contact.dc.html" style="color:oklch(0.68 0.01 90);font-size:14px">Contact</a>
+    </div>
+    <div style="color:oklch(0.5 0.01 90);font-size:13px;text-align:right">
+      <div>© 2026 Creator Operator</div>
+      <div style="margin-top:4px;font-size:12px">liam@createrops.com · +46 76 329 58 08</div>
+    </div>
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    name: '',
+    email: '',
+    audience: '',
+    submitted: false,
+    openFaq: 0
+  };
+
+  faqData = [
+    { q: "I don't have a product yet — is that a problem?", a: "Not at all. Most partnerships start exactly there — we architect the offer from scratch based on what your audience already wants." },
+    { q: "Do I need to understand marketing?", a: "No. That's the whole point of working together — you keep creating, we handle the strategy and systems." },
+    { q: "What kind of creators do you work with?", a: "Creators with a real audience and expertise, who want to monetize it without building the entire business alone." },
+    { q: "Will I need to manage a team or tools?", a: "No. We run the execution behind the scenes and bring you in only for decisions that need your voice." }
+  ];
+
+  renderVals() {
+    const faqs = this.faqData.map((f, i) => ({
+      q: f.q,
+      a: f.a,
+      open: this.state.openFaq === i,
+      symbol: this.state.openFaq === i ? '−' : '+',
+      toggle: () => this.setState(s => ({ openFaq: s.openFaq === i ? -1 : i }))
+    }));
+    return {
+      faqs,
+      name: this.state.name,
+      email: this.state.email,
+      audience: this.state.audience,
+      setName: e => this.setState({ name: e.target.value }),
+      setEmail: e => this.setState({ email: e.target.value }),
+      setAudience: e => this.setState({ audience: e.target.value }),
+      submitted: this.state.submitted,
+      notSubmitted: !this.state.submitted,
+      handleSubmit: () => this.setState({ submitted: true })
+    };
+  }
+}
+
+</script>
+</body>
+</html>
