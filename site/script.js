@@ -9,7 +9,7 @@
 ---------------------------------------------------- */
 const CONFIG = {
   STREAM_IFRAME_URL: "https://customer-vpgsdf07cc71w46z.cloudflarestream.com/54bdbe5a5796d5370923d859cdcfb8d5/iframe",
-  KLAVIYO_COMPANY_ID: "",
+  KLAVIYO_COMPANY_ID: "RL3R5f",
   KLAVIYO_LIST_ID: "",
   KLAVIYO_EVENT_NAME: "Discovery Call Application",
   FALLBACK_EMAIL: "liam@createrops.com",
